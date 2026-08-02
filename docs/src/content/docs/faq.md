@@ -277,6 +277,10 @@ Yes, Stacked PRs fully support merging via GitHub merge queue. When you merge a 
 
 Stacks are merged through GitHub's asynchronous [Merge API](/gh-stack/reference/merge-api/). The legacy synchronous merge APIs (REST and GraphQL) do not support stack merges. You submit a merge request for a PR and poll for the result; every PR in the stack up to and including the one you request is merged into the base branch. The [`gh stack merge`](/gh-stack/reference/cli/#gh-stack-merge) CLI command is built on this API and is the easiest way to merge from the command line.
 
+### How can I land a stack when signed commits are required?
+
+If you can push directly to the trunk, use [`gh stack land`](/gh-stack/reference/cli/#gh-stack-land). It dissolves the stack, retargets each PR to the trunk, and fast-forwards the trunk to each existing PR head without creating or rewriting commits. This preserves signatures, but it is not atomic and cannot bypass branch protection or required checks. The command keeps a retry journal in `.git/gh-stack-land`.
+
 ## Local Development
 
 ### Do you have a CLI to help manage stacks?

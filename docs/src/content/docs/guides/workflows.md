@@ -149,6 +149,26 @@ If the base branch uses a merge queue, `gh stack merge` adds the stack to the qu
 Stack merges do not support bypassing merge requirements.
 :::
 
+### Landing signed stacks
+
+If the repository requires every commit on the trunk to be signed and you have
+permission to push directly to that branch, use `gh stack land` instead of the
+atomic stack merge:
+
+```sh
+gh stack land --yes
+```
+
+`land` preflights the entire stack, dissolves the GitHub stack, retargets each
+PR to the trunk, and fast-forwards the trunk to the existing PR head one layer
+at a time. It never creates a commit, rebases a branch, force-pushes, or
+changes commit signatures. It is intentionally non-atomic; progress is kept in
+`.git/gh-stack-land`, so rerun the command after a recoverable failure.
+
+This workflow cannot bypass branch protection or required checks. If direct
+pushes to the trunk are forbidden, use the repository's normal signed merge
+process instead.
+
 ## Syncing After Merges
 
 When a PR at the bottom of the stack is merged on GitHub, use `gh stack sync` to update your local state:

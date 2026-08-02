@@ -116,6 +116,10 @@ locally, then push to GitHub to create your stack of PRs.`,
 	mergeCmd.GroupID = "remote"
 	root.AddCommand(mergeCmd)
 
+	landCmd := LandCmd(cfg)
+	landCmd.GroupID = "remote"
+	root.AddCommand(landCmd)
+
 	// Navigation commands
 	switchCmd := SwitchCmd(cfg)
 	switchCmd.GroupID = "nav"

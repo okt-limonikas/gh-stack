@@ -475,6 +475,42 @@ gh stack merge 42
 gh stack merge --yes --squash
 ```
 
+### `gh stack land`
+
+Land a stack one PR at a time without rewriting existing commits. This is
+useful when the repository requires signed commits and an ordinary stacked
+merge would create unsigned merge or squash commits.
+
+```
+gh stack land [<stack-number>] [flags]
+```
+
+Before changing GitHub, the command verifies that every PR head is a
+fast-forward descendant of the trunk. It then dissolves the stack, retargets
+each PR to the trunk, advances the trunk to the existing PR head, and pushes
+the trunk without force. No checkout, rebase, merge commit, or new commit is
+created. Progress is recorded in `.git/gh-stack-land` so a failed run can be
+retried.
+
+The command requires permission to push directly to the protected trunk branch;
+it does not bypass branch protection, required status checks, or other GitHub
+rules.
+
+| Flag | Description |
+|------|-------------|
+| `--remote <name>` | Remote to fetch from and push to |
+| `-y, --yes` | Land without prompting for confirmation |
+
+**Examples:**
+
+```sh
+# Land the active stack without prompting
+gh stack land --yes
+
+# Land a stack by number using a specific remote
+gh stack land 7 --remote origin --yes
+```
+
 ### `gh stack view`
 
 View the current stack.

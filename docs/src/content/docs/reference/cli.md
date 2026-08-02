@@ -504,6 +504,43 @@ gh stack merge --yes --squash
 
 ---
 
+### `gh stack land`
+
+Land a stack one pull request at a time without rewriting existing commits.
+
+```sh
+gh stack land [<stack-number>] [flags]
+```
+
+This workflow is intended for repositories that require signed commits. It
+preflights the complete stack, requiring every PR head to be a fast-forward
+descendant of the trunk. It then dissolves the GitHub stack, retargets each PR
+to the trunk, advances the trunk to the existing PR head, and pushes the trunk
+with a normal non-force push. It creates no commits and does not checkout or
+rebase any branch, preserving the existing commit signatures.
+
+The operation is not atomic. Progress is stored in `.git/gh-stack-land`, and a
+failed run can be retried. The command requires direct push permission to the
+trunk; it does not bypass branch protection, required checks, or other GitHub
+rules. Preflight failures happen before unstacking and leave the stack intact.
+
+| Flag | Description |
+|------|-------------|
+| `--remote <name>` | Remote to fetch from and push to |
+| `-y, --yes` | Land without prompting for confirmation |
+
+**Examples:**
+
+```sh
+# Land the active stack
+gh stack land --yes
+
+# Land a remote stack by number
+gh stack land 7 --remote origin --yes
+```
+
+---
+
 ## Navigation
 
 Move between branches in the current stack without having to remember branch names. The **bottom** of the stack is the branch closest to the trunk, and the **top** is furthest from it. `up` moves away from trunk; `down` moves toward it.
